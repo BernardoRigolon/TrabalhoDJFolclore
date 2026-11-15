@@ -1,0 +1,4 @@
+Sprites do Saci-Pererê separados por animação.
+Todos os arquivos são PNG com transparência preservada.
+Pastas: idle, run, jump, fall, attack e hit.
+Cada PNG contém um frame individual recortado da folha original.
