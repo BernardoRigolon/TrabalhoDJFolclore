@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://bqovsf6l3rehc"]
 
 [ext_resource type="Script" uid="uid://bcndlbq5b03ab" path="res://scripts/level_1.gd" id="1_hn12h"]
-[ext_resource type="PackedScene" uid="uid://bop60pbsccmk1" path="res://scenes/saci.tscn" id="2_hbghi"]
 [ext_resource type="Texture2D" uid="uid://d2aybjuvnw2sl" path="res://assets/background.png" id="2_rus8k"]
 [ext_resource type="Texture2D" uid="uid://c32dbufrbhyx4" path="res://assets/tileset.png" id="3_5xbjy"]
+[ext_resource type="PackedScene" uid="uid://bimnmhjac1n62" path="res://scenes/player.tscn" id="4_4nkto"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4nkto"]
 texture = ExtResource("3_5xbjy")
@@ -23,9 +23,11 @@ texture = ExtResource("3_5xbjy")
 8:1/0 = 0
 0:2/0 = 0
 1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -8, 8, 8, 8, 8, -8)
 2:2/0 = 0
 3:2/0 = 0
 4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -8, -8, -8)
 5:2/0 = 0
 6:2/0 = 0
 7:2/0 = 0
@@ -73,6 +75,7 @@ texture = ExtResource("3_5xbjy")
 8:7/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_rus8k"]
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_4nkto")
 
 [node name="level1" type="Node2D" unique_id=611036466]
@@ -106,5 +109,6 @@ tile_set = SubResource("TileSet_rus8k")
 
 [node name="SaciHealthBar" type="Sprite2D" parent="HUD" unique_id=157409901]
 
-[node name="Saci2" parent="." unique_id=1927545816 instance=ExtResource("2_hbghi")]
-position = Vector2(96.666664, 28.666668)
+[node name="Player" parent="." unique_id=1617110210 instance=ExtResource("4_4nkto")]
+position = Vector2(107.00001, 189.33334)
+scale = Vector2(0.2, 0.2)

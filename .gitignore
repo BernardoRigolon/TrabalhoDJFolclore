@@ -1,0 +1,9 @@
+# Godot 4
+.godot/
+*.translation
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tmp
+*~

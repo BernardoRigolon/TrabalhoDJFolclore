@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://bxs1qlq3fknnu"]
+
+[ext_resource type="Script" uid="uid://cm05k5u7j5qt4" path="res://scripts/character_data.gd" id="1_o2sc6"]
+[ext_resource type="SpriteFrames" uid="uid://c5xlootvb83yf" path="res://characters/saci_frames.tres" id="2_hyb04"]
+
+[resource]
+script = ExtResource("1_o2sc6")
+id = &"saci"
+display_name = "Saci"
+sprite_frames = ExtResource("2_hyb04")
+node_scale = 1.0
+speed = 200.0
+jump_velocity = -520.0
+metadata/_custom_type_script = "uid://cm05k5u7j5qt4"
