@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://ch2eeph3w3aba"]
+
+[ext_resource type="Script" uid="uid://c3ubexj10kbyx" path="res://scripts/enemy.gd" id="1_7p1mj"]
+[ext_resource type="Texture2D" uid="uid://b38su8rref0x2" path="res://assets/lenhador_sprites_separados/attack/attack_01.png" id="2_8qclf"]
+[ext_resource type="PackedScene" uid="uid://123wawdm3oo0" path="res://scenes/ax.tscn" id="2_otmr2"]
+[ext_resource type="Texture2D" uid="uid://cntkw6lgrucj8" path="res://assets/lenhador_sprites_separados/attack/attack_02.png" id="3_w8i8w"]
+[ext_resource type="Texture2D" uid="uid://qvr4n6gq4mhl" path="res://assets/lenhador_sprites_separados/attack/attack_03.png" id="4_otmr2"]
+[ext_resource type="Texture2D" uid="uid://bo1vy8r20ek0y" path="res://assets/Folha de Sprites do Lenhador Pixel Art.png" id="5_w8i8w"]
+[ext_resource type="Texture2D" uid="uid://djn4so3f7g28u" path="res://assets/lenhador_sprites_separados/idle/idle_01.png" id="5_wtq4b"]
+[ext_resource type="Texture2D" uid="uid://ba1o2nwn5l1md" path="res://assets/lenhador_sprites_separados/run/run_01.png" id="6_j0cyh"]
+[ext_resource type="Texture2D" uid="uid://cu6yld8kd7fo" path="res://assets/lenhador_sprites_separados/run/run_02.png" id="7_g0wcc"]
+[ext_resource type="Texture2D" uid="uid://boy2e51gslu37" path="res://assets/lenhador_sprites_separados/run/run_03.png" id="8_s1ycm"]
+[ext_resource type="Texture2D" uid="uid://b1npjc32jq3fb" path="res://assets/lenhador_sprites_separados/run/run_04.png" id="9_shcg2"]
+[ext_resource type="Texture2D" uid="uid://bbjeq4fwr1ure" path="res://assets/lenhador_sprites_separados/run/run_05.png" id="10_ile5s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otmr2"]
+atlas = ExtResource("5_w8i8w")
+region = Rect2(0, 756, 256, 268)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtq4b"]
+atlas = ExtResource("5_w8i8w")
+region = Rect2(256, 756, 256, 268)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0cyh"]
+atlas = ExtResource("5_w8i8w")
+region = Rect2(512, 756, 256, 268)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7p1mj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8qclf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_w8i8w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_otmr2")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_otmr2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtq4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0cyh")
+}],
+"loop": 1,
+"name": &"hit",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_wtq4b")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_j0cyh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_g0wcc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_s1ycm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_shcg2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ile5s")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7p1mj"]
+size = Vector2(79, 74.5)
+
+[node name="enemy" type="CharacterBody2D" unique_id=739590553]
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_7p1mj")
+cena_machado = ExtResource("2_otmr2")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1045235355]
+sprite_frames = SubResource("SpriteFrames_7p1mj")
+animation = &"attack"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1588047703]
+position = Vector2(50, 40)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_7p1mj")
+
+[node name="Timer" type="Timer" parent="." unique_id=1721347466]
+process_callback = 0
+wait_time = 2.0
+autostart = true
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1359036926]
+target_position = Vector2(0, 20)
+
+[node name="PontoTiro" type="Marker2D" parent="." unique_id=1553778813]
+
+[connection signal="animation_finished" from="Sprite2D" to="." method="_on_sprite_2d_animation_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
