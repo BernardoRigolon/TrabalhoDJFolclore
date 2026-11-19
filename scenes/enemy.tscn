@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://bo1vy8r20ek0y" path="res://assets/Folha de Sprites do Lenhador Pixel Art.png" id="5_w8i8w"]
 [ext_resource type="Texture2D" uid="uid://djn4so3f7g28u" path="res://assets/lenhador_sprites_separados/idle/idle_01.png" id="5_wtq4b"]
 [ext_resource type="Texture2D" uid="uid://ba1o2nwn5l1md" path="res://assets/lenhador_sprites_separados/run/run_01.png" id="6_j0cyh"]
-[ext_resource type="Texture2D" uid="uid://cu6yld8kd7fo" path="res://assets/lenhador_sprites_separados/run/run_02.png" id="7_g0wcc"]
 [ext_resource type="Texture2D" uid="uid://boy2e51gslu37" path="res://assets/lenhador_sprites_separados/run/run_03.png" id="8_s1ycm"]
 [ext_resource type="Texture2D" uid="uid://b1npjc32jq3fb" path="res://assets/lenhador_sprites_separados/run/run_04.png" id="9_shcg2"]
 [ext_resource type="Texture2D" uid="uid://bbjeq4fwr1ure" path="res://assets/lenhador_sprites_separados/run/run_05.png" id="10_ile5s"]
@@ -24,6 +23,10 @@ region = Rect2(256, 756, 256, 268)
 [sub_resource type="AtlasTexture" id="AtlasTexture_j0cyh"]
 atlas = ExtResource("5_w8i8w")
 region = Rect2(512, 756, 256, 268)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8i8w"]
+atlas = ExtResource("5_w8i8w")
+region = Rect2(968, 115, 120, 230)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7p1mj"]
 animations = [{
@@ -51,7 +54,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_j0cyh")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"hit",
 "speed": 8.0
 }, {
@@ -68,7 +71,7 @@ animations = [{
 "texture": ExtResource("6_j0cyh")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_g0wcc")
+"texture": SubResource("AtlasTexture_w8i8w")
 }, {
 "duration": 1.0,
 "texture": ExtResource("8_s1ycm")
@@ -85,20 +88,21 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7p1mj"]
-size = Vector2(79, 74.5)
+size = Vector2(149.50002, 200.00003)
 
 [node name="enemy" type="CharacterBody2D" unique_id=739590553]
 scale = Vector2(0.2, 0.2)
+collision_layer = 4
 script = ExtResource("1_7p1mj")
 cena_machado = ExtResource("2_otmr2")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1045235355]
 sprite_frames = SubResource("SpriteFrames_7p1mj")
-animation = &"attack"
+animation = &"run"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1588047703]
-position = Vector2(50, 40)
-scale = Vector2(0.99999994, 0.99999994)
+position = Vector2(14.749987, -19.999998)
+scale = Vector2(0.9999997, 0.9999997)
 shape = SubResource("RectangleShape2D_7p1mj")
 
 [node name="Timer" type="Timer" parent="." unique_id=1721347466]

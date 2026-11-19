@@ -8,6 +8,8 @@ size = Vector2(104, 80)
 
 [node name="ax" type="Area2D" unique_id=1184149954]
 scale = Vector2(0.2, 0.2)
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("1_uqmhd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1508101780]

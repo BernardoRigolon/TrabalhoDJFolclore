@@ -3,9 +3,33 @@
 [ext_resource type="Texture2D" uid="uid://p3jt4c1bsuwk" path="res://assets/Folha de Sprites do Saci-Pererê.png" id="1_bwkaj"]
 [ext_resource type="Texture2D" uid="uid://cpwalqgfee1in" path="res://assets/Sprite Sheet do Saci em Pixel Art.png" id="2_noss8"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ej7"]
+atlas = ExtResource("2_noss8")
+region = Rect2(357, 740, 130, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oprun"]
+atlas = ExtResource("2_noss8")
+region = Rect2(497, 740, 130, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8ls1"]
+atlas = ExtResource("2_noss8")
+region = Rect2(630, 740, 300, 220)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_b6dgq"]
 atlas = ExtResource("2_noss8")
 region = Rect2(535, 405, 140, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwkaj"]
+atlas = ExtResource("2_noss8")
+region = Rect2(980, 745, 150, 225)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xtyr"]
+atlas = ExtResource("2_noss8")
+region = Rect2(1160, 745, 160, 225)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vpn6b"]
+atlas = ExtResource("2_noss8")
+region = Rect2(1350, 745, 160, 225)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jk2tx"]
 atlas = ExtResource("1_bwkaj")
@@ -39,10 +63,38 @@ region = Rect2(1380, 80, 135, 230)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_f1ej7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oprun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8ls1")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_b6dgq")
 }],
 "loop": 1,
 "name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwkaj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7xtyr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vpn6b")
+}],
+"loop": 0,
+"name": &"hit",
 "speed": 5.0
 }, {
 "frames": [{
