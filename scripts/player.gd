@@ -119,7 +119,17 @@ func _start_attack() -> void:
 		return
 	_attacking = true
 	sprite.play("attack")
-	attack_shape.disabled = false
+	if character != null and character.projectile_scene != null:
+		_shoot_projectile()
+	else:
+		attack_shape.disabled = false
+
+func _shoot_projectile() -> void:
+	var proj = character.projectile_scene.instantiate()
+	get_parent().add_child(proj)
+	proj.global_position = muzzle.global_position
+	proj.direcao = facing
+	proj.lancador = self
 
 func _on_sprite_animation_finished() -> void:
 	if sprite.animation == &"attack":

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c6s7f8nak0p1q"]
+
+[ext_resource type="Script" uid="uid://bruyyttjd7phv" path="res://scripts/ax.gd" id="1_axscript"]
+[ext_resource type="Texture2D" path="res://assets/curupira_sprites_separados/spear_projectile.png" id="2_speartex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spear"]
+size = Vector2(120, 30)
+
+[node name="spear" type="Area2D" unique_id=1184149955]
+scale = Vector2(0.2, 0.2)
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_axscript")
+textura = ExtResource("2_speartex")
+velocidade = 300.0
+velocidade_rotacao = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1508101781]
+texture = ExtResource("2_speartex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1454310316]
+shape = SubResource("RectangleShape2D_spear")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=660241231]
+rect = Rect2(-70, -30, 140, 60)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

@@ -1,0 +1,79 @@
+[gd_scene format=4 uid="uid://713rrag1xn1f"]
+
+[ext_resource type="Texture2D" uid="uid://d2aybjuvnw2sl" path="res://assets/background.png" id="1_1pn4d"]
+[ext_resource type="Script" uid="uid://b436mo47nn65f" path="res://scripts/level_3.gd" id="1_hn12h"]
+[ext_resource type="PackedScene" uid="uid://bimnmhjac1n62" path="res://scenes/player.tscn" id="2_ah8om"]
+[ext_resource type="Texture2D" uid="uid://c32dbufrbhyx4" path="res://assets/tileset.png" id="2_tileset"]
+[ext_resource type="Resource" uid="uid://b4ymfysdc2vjs" path="res://characters/curupira.tres" id="3_p6vls"]
+[ext_resource type="PackedScene" uid="uid://ch2eeph3w3aba" path="res://scenes/enemy.tscn" id="4_hhfj6"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4nkto"]
+texture = ExtResource("2_tileset")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -8, 8, 8, 8, 8, -8)
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, 8, 8, 8, -8, -8, -8)
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_rus8k"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_4nkto")
+
+[node name="level_3" type="Node2D" unique_id=223580903]
+scale = Vector2(3, 3)
+script = ExtResource("1_hn12h")
+
+[node name="Background" type="Node2D" parent="." unique_id=1634639292]
+
+[node name="Bg1" type="Sprite2D" parent="Background" unique_id=219455688]
+position = Vector2(128, 120)
+scale = Vector2(2, 1)
+texture = ExtResource("1_1pn4d")
+
+[node name="Bg2" type="Sprite2D" parent="Background" unique_id=1994484340]
+position = Vector2(384, 120)
+scale = Vector2(2, 1)
+texture = ExtResource("1_1pn4d")
+
+[node name="Bg3" type="Sprite2D" parent="Background" unique_id=1903405188]
+position = Vector2(640, 120)
+scale = Vector2(2, 1)
+texture = ExtResource("1_1pn4d")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=290677396]
+tile_map_data = PackedByteArray("AAAEAA0AAAAEAAIAAAAFAA0AAAAEAAIAAAAHAA0AAAAEAAIAAAAGAA0AAAAEAAIAAAAIAA0AAAAEAAIAAAAJAA0AAAAEAAIAAAAKAA0AAAAEAAIAAAALAA0AAAAEAAIAAAAMAA0AAAAEAAIAAAANAA0AAAAEAAIAAAAOAA0AAAAEAAIAAAAPAA0AAAAEAAIAAAAQAA0AAAAEAAIAAAARAA0AAAAEAAIAAAASAA0AAAAEAAIAAAATAA0AAAAEAAIAAAAUAA0AAAAEAAIAAAAVAA0AAAAEAAIAAAAWAA0AAAAEAAIAAAAXAA0AAAAEAAIAAAAYAA0AAAAEAAIAAAAZAA0AAAAEAAIAAAAaAA0AAAAEAAIAAAAbAA0AAAAEAAIAAAAcAA0AAAAEAAIAAAAdAA0AAAAEAAIAAAAeAA0AAAAEAAIAAAAfAA0AAAAEAAIAAAAgAA0AAAAEAAIAAAAhAA0AAAAEAAIAAAARAAsAAAAEAAIAAAATAAsAAAAEAAIAAAASAAsAAAAEAAIAAAAZAAwAAAAEAAIAAAAbAAsAAAAEAAIAAAAfAAoAAAAEAAIAAAAiAA0AAAAEAAIAAAAiAAwAAAAEAAIAAAAiAAsAAAAEAAIAAAAiAAoAAAAEAAIAAAA=")
+tile_set = SubResource("TileSet_rus8k")
+
+[node name="BulletPool" type="Node2D" parent="." unique_id=532622222]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1478261287]
+
+[node name="SaciHealthBar" type="Sprite2D" parent="HUD" unique_id=2103897287]
+
+[node name="Player" parent="." unique_id=1617110210 instance=ExtResource("2_ah8om")]
+position = Vector2(107.00001, 189.33334)
+scale = Vector2(0.2, 0.2)
+character = ExtResource("3_p6vls")
+
+[node name="enemy" parent="." unique_id=739590553 instance=ExtResource("4_hhfj6")]
+position = Vector2(356.33334, 187.66669)

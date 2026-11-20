@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://b4ymfysdc2vjs"]
+
+[ext_resource type="Script" uid="uid://cm05k5u7j5qt4" path="res://scripts/character_data.gd" id="1_7o1br"]
+[ext_resource type="SpriteFrames" uid="uid://d126rhv0phi5" path="res://characters/curupira_frames.tres" id="2_883es"]
+[ext_resource type="PackedScene" uid="uid://c6s7f8nak0p1q" path="res://scenes/spear.tscn" id="3_spear"]
+
+[resource]
+script = ExtResource("1_7o1br")
+id = &"curupira"
+display_name = "Curupira"
+sprite_frames = ExtResource("2_883es")
+node_scale = 1.0
+speed = 200.0
+jump_velocity = -520.0
+projectile_scene = ExtResource("3_spear")
+metadata/_custom_type_script = "uid://cm05k5u7j5qt4"
