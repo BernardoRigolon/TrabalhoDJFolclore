@@ -115,4 +115,4 @@ position = Vector2(107.00001, 189.33334)
 scale = Vector2(0.2, 0.2)
 
 [node name="enemy" parent="." unique_id=739590553 instance=ExtResource("5_4nkto")]
-position = Vector2(352.6667, 191.66669)
+position = Vector2(356.33334, 187.66669)

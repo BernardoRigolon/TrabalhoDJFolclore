@@ -91,17 +91,18 @@ animations = [{
 size = Vector2(149.50002, 200.00003)
 
 [node name="enemy" type="CharacterBody2D" unique_id=739590553]
-scale = Vector2(0.2, 0.2)
+scale = Vector2(0.17, 0.17)
 collision_layer = 4
 script = ExtResource("1_7p1mj")
 cena_machado = ExtResource("2_otmr2")
+max_health = 3
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1045235355]
 sprite_frames = SubResource("SpriteFrames_7p1mj")
 animation = &"run"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1588047703]
-position = Vector2(14.749987, -19.999998)
+position = Vector2(5, 15.000002)
 scale = Vector2(0.9999997, 0.9999997)
 shape = SubResource("RectangleShape2D_7p1mj")
 
