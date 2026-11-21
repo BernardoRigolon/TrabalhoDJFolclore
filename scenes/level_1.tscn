@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://bqovsf6l3rehc"]
 
 [ext_resource type="Script" uid="uid://bcndlbq5b03ab" path="res://scripts/level_1.gd" id="1_hn12h"]
-[ext_resource type="Texture2D" uid="uid://d2aybjuvnw2sl" path="res://assets/background.png" id="2_rus8k"]
 [ext_resource type="Texture2D" uid="uid://c32dbufrbhyx4" path="res://assets/tileset.png" id="3_5xbjy"]
+[ext_resource type="Texture2D" uid="uid://db83wgnvnrhy7" path="res://assets/Floresta Pixelada com Torre de Vigia.png" id="3_fcfvj"]
 [ext_resource type="PackedScene" uid="uid://bimnmhjac1n62" path="res://scenes/player.tscn" id="4_4nkto"]
 [ext_resource type="PackedScene" uid="uid://ch2eeph3w3aba" path="res://scenes/enemy.tscn" id="5_4nkto"]
 
@@ -85,22 +85,13 @@ script = ExtResource("1_hn12h")
 
 [node name="Background" type="Node2D" parent="." unique_id=1507225067]
 
-[node name="Bg1" type="Sprite2D" parent="Background" unique_id=1472809049]
-position = Vector2(128, 120)
-scale = Vector2(2, 1)
-texture = ExtResource("2_rus8k")
-
-[node name="Bg2" type="Sprite2D" parent="Background" unique_id=1104048061]
-position = Vector2(384, 120)
-scale = Vector2(2, 1)
-texture = ExtResource("2_rus8k")
-
-[node name="Bg3" type="Sprite2D" parent="Background" unique_id=1703460223]
-position = Vector2(640, 120)
-scale = Vector2(2, 1)
-texture = ExtResource("2_rus8k")
+[node name="Bg" type="Sprite2D" parent="Background" unique_id=2090758700]
+position = Vector2(543, 181)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_fcfvj")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=290677396]
+position = Vector2(-20.666668, 142.33334)
 tile_map_data = PackedByteArray("AAAEAA0AAAAEAAIAAAAFAA0AAAAEAAIAAAAHAA0AAAAEAAIAAAAGAA0AAAAEAAIAAAAIAA0AAAAEAAIAAAAJAA0AAAAEAAIAAAAKAA0AAAAEAAIAAAALAA0AAAAEAAIAAAAMAA0AAAAEAAIAAAANAA0AAAAEAAIAAAAOAA0AAAAEAAIAAAAPAA0AAAAEAAIAAAAQAA0AAAAEAAIAAAARAA0AAAAEAAIAAAASAA0AAAAEAAIAAAATAA0AAAAEAAIAAAAUAA0AAAAEAAIAAAAVAA0AAAAEAAIAAAAWAA0AAAAEAAIAAAAXAA0AAAAEAAIAAAAYAA0AAAAEAAIAAAAZAA0AAAAEAAIAAAAaAA0AAAAEAAIAAAAbAA0AAAAEAAIAAAAcAA0AAAAEAAIAAAAdAA0AAAAEAAIAAAAeAA0AAAAEAAIAAAAfAA0AAAAEAAIAAAAgAA0AAAAEAAIAAAAhAA0AAAAEAAIAAAARAAsAAAAEAAIAAAATAAsAAAAEAAIAAAASAAsAAAAEAAIAAAAZAAwAAAAEAAIAAAAbAAsAAAAEAAIAAAAfAAoAAAAEAAIAAAAiAA0AAAAEAAIAAAAiAAwAAAAEAAIAAAAiAAsAAAAEAAIAAAAiAAoAAAAEAAIAAAA=")
 tile_set = SubResource("TileSet_rus8k")
 
@@ -111,8 +102,8 @@ tile_set = SubResource("TileSet_rus8k")
 [node name="SaciHealthBar" type="Sprite2D" parent="HUD" unique_id=157409901]
 
 [node name="Player" parent="." unique_id=1617110210 instance=ExtResource("4_4nkto")]
-position = Vector2(107.00001, 189.33334)
+position = Vector2(104.33333, 317.33337)
 scale = Vector2(0.2, 0.2)
 
 [node name="enemy" parent="." unique_id=739590553 instance=ExtResource("5_4nkto")]
-position = Vector2(352.6667, 191.66669)
+position = Vector2(455.00003, 326.6667)

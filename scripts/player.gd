@@ -18,6 +18,8 @@ var _dead: bool = false
 
 func _ready() -> void:
 	add_to_group("player")
+	
+	
 	if character != null:
 		apply_character(character)
 	else:
@@ -93,8 +95,9 @@ func _physics_process(delta: float) -> void:
 			sprite.play("idle")
 
 	move_and_slide()
+	
 
-	if position.y > 280.0:
+	if position.y > 450.0:
 		health.take_damage(health.current)
 
 func take_damage(amount: int) -> void:

@@ -1,0 +1,83 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c5xlootvb83yf"]
+
+[ext_resource type="Texture2D" uid="uid://p3jt4c1bsuwk" path="res://assets/Folha de Sprites do Saci-Pererê.png" id="1_bwkaj"]
+[ext_resource type="Texture2D" uid="uid://cpwalqgfee1in" path="res://assets/Sprite Sheet do Saci em Pixel Art.png" id="2_noss8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b6dgq"]
+atlas = ExtResource("2_noss8")
+region = Rect2(535, 405, 140, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jk2tx"]
+atlas = ExtResource("1_bwkaj")
+region = Rect2(362, 120, 146, 215)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_noss8"]
+atlas = ExtResource("2_noss8")
+region = Rect2(55, 410, 140, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qnvf"]
+atlas = ExtResource("2_noss8")
+region = Rect2(382, 405, 140, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iwhqq"]
+atlas = ExtResource("2_noss8")
+region = Rect2(690, 80, 150, 230)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlkrp"]
+atlas = ExtResource("2_noss8")
+region = Rect2(840, 80, 135, 230)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22j5n"]
+atlas = ExtResource("2_noss8")
+region = Rect2(1245, 80, 135, 230)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cp48g"]
+atlas = ExtResource("2_noss8")
+region = Rect2(1380, 80, 135, 230)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b6dgq")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jk2tx")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_noss8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qnvf")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iwhqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xlkrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_22j5n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cp48g")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]

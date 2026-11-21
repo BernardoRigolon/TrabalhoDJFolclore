@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bimnmhjac1n62"]
 
 [ext_resource type="Script" uid="uid://0g7eosgul5q0" path="res://scripts/player.gd" id="1_y4r1p"]
-[ext_resource type="Resource" uid="uid://bxs1qlq3fknnu" path="res://characters/saci.tres" id="2_3v2ag"]
+[ext_resource type="Resource" uid="uid://bxs1qlq3fknnu" path="res://characters/saci/saci.tres" id="2_3v2ag"]
 [ext_resource type="Texture2D" uid="uid://1a33cgpvfk0t" path="res://assets/saci_sprites_separados/idle/idle_01.png" id="2_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://0813mokbgac3" path="res://assets/saci_sprites_separados/jump/jump_04.png" id="3_3v2ag"]
 [ext_resource type="Texture2D" uid="uid://0qry1lsxn8gv" path="res://assets/saci_sprites_separados/run/run_01.png" id="4_jej6c"]
@@ -66,7 +66,11 @@ position = Vector2(60.5, -4.5)
 shape = SubResource("RectangleShape2D_5hph3")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1231353632]
-offset = Vector2(360, -180)
+zoom = Vector2(0.6, 0.6)
+limit_left = 0
+limit_top = 0
+limit_right = 3258
+limit_bottom = 1086
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1806657303]
 position = Vector2(56, -2)
