@@ -11,7 +11,7 @@ size = Vector2(82, 197)
 animations = []
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wyt5f"]
-size = Vector2(36, 164)
+size = Vector2(69, 164)
 
 [node name="Player" type="CharacterBody2D" unique_id=1617110210]
 collision_layer = 2
@@ -48,6 +48,6 @@ collision_mask = 4
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=1202923937]
-position = Vector2(99, -3)
+position = Vector2(115.5, -3)
 shape = SubResource("RectangleShape2D_wyt5f")
 disabled = true

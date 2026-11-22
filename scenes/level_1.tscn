@@ -15479,11 +15479,12 @@ texture = SubResource("CompressedTexture2D_4nkto")
 
 [node name="Player" parent="." unique_id=1617110210 instance=ExtResource("4_4nkto")]
 z_index = 1
-position = Vector2(103.33332, 303)
-scale = Vector2(0.2, 0.2)
+position = Vector2(105.666664, 315.33334)
+scale = Vector2(0.3, 0.3)
 
 [node name="enemy" parent="." unique_id=739590553 instance=ExtResource("5_4nkto")]
-position = Vector2(421.66666, 301.66666)
+position = Vector2(424, 316.3333)
+scale = Vector2(0.3, 0.3)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=125899894]
 z_index = -1

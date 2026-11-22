@@ -119,6 +119,8 @@ func _physics_process(delta: float) -> void:
 func _start_attack() -> void:
 	if _attacking or _dead:
 		return
+	if sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(&"attack"):
+		return
 	_attacking = true
 	sprite.play("attack")
 	if character == null or character.projectile_scene == null:

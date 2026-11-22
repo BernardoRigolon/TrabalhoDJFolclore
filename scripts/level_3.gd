@@ -1,7 +1,14 @@
 extends Node2D
 
 func _ready() -> void:
-	pass
+	var player := get_node_or_null("Player")
+	if player == null:
+		return
+	var camera := player.get_node_or_null("Camera2D")
+	if camera == null:
+		return
+	camera.limit_right = 4200
+	camera.limit_bottom = 1400
 
 func _process(delta: float) -> void:
 	pass
