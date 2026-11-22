@@ -7,7 +7,7 @@
 size = Vector2(120, 30)
 
 [node name="spear" type="Area2D" unique_id=1184149955]
-scale = Vector2(0.2, 0.2)
+scale = Vector2(0.35, 0.35)
 collision_layer = 4
 collision_mask = 7
 script = ExtResource("1_axscript")

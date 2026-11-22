@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dyam6u3bagnms" path="res://submarino.gd" id="1_ryhok"]
 [ext_resource type="Texture2D" uid="uid://bnkaf54gpyef0" path="res://assets/inimigo_submarino.png" id="2_mkyqo"]
 [ext_resource type="Script" uid="uid://dx4jmlaga83fa" path="res://scripts/health.gd" id="3_y215y"]
+[ext_resource type="PackedScene" uid="uid://28n0p0ufladf" path="res://torpedo.tscn" id="4_torp"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f4kvc"]
 radius = 12.0
@@ -99,6 +100,7 @@ height = 70.0
 [node name="submarino" type="CharacterBody2D" unique_id=1117153056]
 collision_layer = 4
 script = ExtResource("1_ryhok")
+torpedo_scene = ExtResource("4_torp")
 surface_y = 300.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=562733826]
@@ -120,7 +122,11 @@ shape = SubResource("CircleShape2D_ef54e")
 [node name="Health" type="Node" parent="." unique_id=189310597]
 script = ExtResource("3_y215y")
 
+[node name="Muzzle" type="Marker2D" parent="." unique_id=475394586]
+position = Vector2(20, 0)
+
 [node name="HitBox" type="Area2D" parent="." unique_id=1275888727]
+monitoring = false
 collision_layer = 0
 collision_mask = 2
 

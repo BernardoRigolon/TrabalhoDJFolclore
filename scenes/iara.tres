@@ -172,6 +172,6 @@ script = ExtResource("1_leoxh")
 display_name = "Iara"
 sprite_frames = SubResource("SpriteFrames_leoxh")
 node_scale = 1.0
-speed = 500.0
+speed = 300.0
 jump_velocity = -520.0
 metadata/_custom_type_script = "uid://cm05k5u7j5qt4"
