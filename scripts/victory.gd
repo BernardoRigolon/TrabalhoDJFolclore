@@ -8,8 +8,10 @@ const LEVEL_1_SCENE := "res://scenes/level_1.tscn"
 @onready var restart_button: Button = $Center/VBox/RestartButton
 @onready var credits_button: Button = $Center/VBox/CreditsButton
 @onready var back_button: Button = $Center/CreditsPanel/VBox/BackButton
+@onready var victory_audio: AudioStreamPlayer = $VictoryAudio
 
 func _ready() -> void:
+	victory_audio.play()
 	if credits_panel != null:
 		credits_panel.visible = false
 	if main_vbox != null:
