@@ -1,7 +1,59 @@
 [gd_scene format=3 uid="uid://dd7rpcjfgcwdk"]
 
 [ext_resource type="Script" uid="uid://d0xr5p07mr3dv" path="res://scripts/victory.gd" id="1_victory"]
-[ext_resource type="Texture2D" uid="uid://d2aybjuvnw2sl" path="res://assets/background.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://db83wgnvnrhy7" path="res://assets/level1 cenario/Floresta Pixelada com Torre de Vigia.png" id="2_forest_bg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_victory_btn_normal"]
+bg_color = Color(0.12, 0.28, 0.15, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.38, 0.72, 0.42, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_victory_btn_pressed"]
+bg_color = Color(0.08, 0.18, 0.1, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.55, 0.3, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_victory_btn_hover"]
+bg_color = Color(0.2, 0.44, 0.24, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.92, 0.45, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_credits_card"]
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+bg_color = Color(0.05, 0.15, 0.08, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.38, 0.72, 0.42, 0.85)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [node name="Victory" type="Control" unique_id=166368611]
 layout_mode = 3
@@ -19,7 +71,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_bg")
+texture = ExtResource("2_forest_bg")
 expand_mode = 1
 stretch_mode = 6
 
@@ -30,7 +82,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.04, 0.08, 0.04, 0.65)
+color = Color(0.02, 0.14, 0.04, 0.48)
 
 [node name="Center" type="CenterContainer" parent="." unique_id=579760809]
 layout_mode = 1
@@ -42,42 +94,161 @@ grow_vertical = 2
 
 [node name="VBox" type="VBoxContainer" parent="Center" unique_id=2134621486]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 18
 
 [node name="Title" type="Label" parent="Center/VBox" unique_id=1965335397]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.92, 0.75, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_colors/font_color = Color(0.96, 0.98, 0.72, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.22, 0.06, 0.95)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 42
+theme_override_font_sizes/font_size = 44
 text = "Você salvou a floresta!"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="Center/VBox" unique_id=653122787]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0.92, 0.75, 1)
+theme_override_colors/font_color = Color(0.85, 0.96, 0.82, 1)
+theme_override_colors/font_shadow_color = Color(0.01, 0.12, 0.04, 0.8)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 18
-text = "O Mecha foi derrotado e a natureza voltou a florescer."
+text = "O super empresário foi derrotado e a natureza voltou a florescer."
 horizontal_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="Center/VBox" unique_id=634794699]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 12
 
 [node name="RestartButton" type="Button" parent="Center/VBox" unique_id=653531512]
-custom_minimum_size = Vector2(230, 44)
+custom_minimum_size = Vector2(230, 46)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.95, 0.98, 0.9, 1)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.6, 1)
+theme_override_colors/font_pressed_color = Color(0.75, 0.88, 0.7, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.6, 1)
 theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_victory_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_victory_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_victory_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_victory_btn_hover")
 text = "Jogar Novamente"
 
-[node name="QuitButton" type="Button" parent="Center/VBox" unique_id=1987845394]
-custom_minimum_size = Vector2(230, 40)
+[node name="CreditsButton" type="Button" parent="Center/VBox" unique_id=66508956]
+custom_minimum_size = Vector2(230, 42)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.92, 0.96, 0.88, 1)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.6, 1)
+theme_override_colors/font_pressed_color = Color(0.75, 0.88, 0.7, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.6, 1)
 theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_victory_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_victory_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_victory_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_victory_btn_hover")
+text = "Créditos"
+
+[node name="QuitButton" type="Button" parent="Center/VBox" unique_id=1987845394]
+custom_minimum_size = Vector2(230, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.9, 0.94, 0.85, 1)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.6, 1)
+theme_override_colors/font_pressed_color = Color(0.75, 0.88, 0.7, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_victory_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_victory_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_victory_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_victory_btn_hover")
 text = "Sair"
+
+[node name="CreditsPanel" type="PanelContainer" parent="Center" unique_id=905860919]
+visible = false
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_credits_card")
+
+[node name="VBox" type="VBoxContainer" parent="Center/CreditsPanel" unique_id=1187778475]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CreditsTitle" type="Label" parent="Center/CreditsPanel/VBox" unique_id=113337280]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 0.72, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.22, 0.06, 0.95)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 28
+text = "CRÉDITOS"
+horizontal_alignment = 1
+
+[node name="CreditsSep1" type="HSeparator" parent="Center/CreditsPanel/VBox" unique_id=1750795483]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Role1" type="Label" parent="Center/CreditsPanel/VBox" unique_id=643046394]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.96, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "Desenvolvimento & Programação"
+horizontal_alignment = 1
+
+[node name="Names1" type="Label" parent="Center/CreditsPanel/VBox" unique_id=735034062]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "· Bernardo Rigolon · Caio Ribeiro · Gabriel Toledo · Vinicius Priamo"
+horizontal_alignment = 1
+
+[node name="Role2" type="Label" parent="Center/CreditsPanel/VBox" unique_id=714696456]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.96, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "Arte, Personagens & Cenários"
+horizontal_alignment = 1
+
+[node name="Names2" type="Label" parent="Center/CreditsPanel/VBox" unique_id=153796587]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "Geradas por inteligência Artificial"
+horizontal_alignment = 1
+
+[node name="Role3" type="Label" parent="Center/CreditsPanel/VBox" unique_id=1401956556]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.96, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "Disciplina"
+horizontal_alignment = 1
+
+[node name="Names3" type="Label" parent="Center/CreditsPanel/VBox" unique_id=513924165]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "Desenvolvimento de Jogos"
+horizontal_alignment = 1
+
+[node name="CreditsSep2" type="HSeparator" parent="Center/CreditsPanel/VBox" unique_id=472931228]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BackButton" type="Button" parent="Center/CreditsPanel/VBox" unique_id=1371436348]
+custom_minimum_size = Vector2(200, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.95, 0.98, 0.9, 1)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.6, 1)
+theme_override_colors/font_pressed_color = Color(0.75, 0.88, 0.7, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_victory_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_victory_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_victory_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_victory_btn_hover")
+text = "Voltar"
 
 [node name="Hints" type="Label" parent="." unique_id=2002488745]
 layout_mode = 1
@@ -86,16 +257,18 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -220.0
+offset_left = -260.0
 offset_top = -48.0
-offset_right = 220.0
+offset_right = 260.0
 offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/font_color = Color(0.9, 0.9, 0.85, 0.85)
+theme_override_colors/font_color = Color(0.88, 0.95, 0.85, 0.85)
 theme_override_font_sizes/font_size = 14
-text = "Obrigado por jogar Combate Folclórico!"
+text = "Obrigado por proteger o folclore e a nossa natureza!"
 horizontal_alignment = 1
 
 [connection signal="pressed" from="Center/VBox/RestartButton" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Center/VBox/CreditsButton" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="Center/VBox/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Center/CreditsPanel/VBox/BackButton" to="." method="_on_back_pressed"]
