@@ -13,56 +13,22 @@
 [ext_resource type="Script" uid="uid://dx4jmlaga83fa" path="res://scripts/health.gd" id="10_4r5pv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5hph3"]
-size = Vector2(125, 197)
+size = Vector2(82, 197)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ef54e"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_d2wvv")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_3v2ag")
-}],
-"loop": 1,
-"name": &"jump",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("4_jej6c")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_f1ej7")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_oprun")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_a8ls1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_qfm1y")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_fulsm")
-}],
-"loop": 1,
-"name": &"walk",
-"speed": 5.0
-}]
+animations = []
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wyt5f"]
+size = Vector2(36, 164)
 
 [node name="Player" type="CharacterBody2D" unique_id=1617110210]
+collision_layer = 2
+collision_mask = 5
 script = ExtResource("1_y4r1p")
 character = ExtResource("2_3v2ag")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=684003063]
-position = Vector2(60.5, -4.5)
+position = Vector2(39, -4.5)
 shape = SubResource("RectangleShape2D_5hph3")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1231353632]
@@ -75,7 +41,7 @@ limit_bottom = 1086
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1806657303]
 position = Vector2(56, -2)
 sprite_frames = SubResource("SpriteFrames_ef54e")
-animation = &"idle"
+animation = &""
 flip_h = true
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=229337833]
@@ -83,3 +49,13 @@ position = Vector2(12, -2)
 
 [node name="Health" type="Node" parent="." unique_id=1556404957]
 script = ExtResource("10_4r5pv")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=1318299302]
+collision_layer = 8
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=1202923937]
+position = Vector2(99, -3)
+shape = SubResource("RectangleShape2D_wyt5f")
+disabled = true

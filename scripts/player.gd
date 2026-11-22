@@ -3,18 +3,24 @@ extends CharacterBody2D
 const INVULN_DURATION: float = 0.8
 
 @export var character: CharacterData
+@export var attack_damage: int = 1
 
 @onready var muzzle: Marker2D = $Muzzle
 @onready var sprite: AnimatedSprite2D = $Sprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var health: Health = $Health
+@onready var attack_hitbox: Area2D = $AttackHitbox
+@onready var attack_shape: CollisionShape2D = $AttackHitbox/CollisionShape2D
 
 var facing: int = 1
 var _speed: float = 100.0
 var _jump_velocity: float = -270.0
 var _invuln_timer: float = 0.0
 var _muzzle_offset_x: float = 12.0
+var _attack_hitbox_offset_x: float = 99.0
+var _attacking: bool = false
 var _dead: bool = false
+var _hurting: bool = false
 
 func _ready() -> void:
 	add_to_group("player")
@@ -26,7 +32,10 @@ func _ready() -> void:
 		_muzzle_offset_x = abs(muzzle.position.x)
 		sprite.flip_h = facing < 0
 		sprite.play("idle")
+
 	health.died.connect(_on_died)
+	sprite.animation_finished.connect(_on_sprite_animation_finished)
+	attack_hitbox.body_entered.connect(_on_attack_hitbox_body_entered)
 
 func apply_character(data: CharacterData) -> void:
 	character = data
@@ -44,6 +53,7 @@ func apply_character(data: CharacterData) -> void:
 	sprite.play("idle")
 
 	muzzle.position = Vector2(_muzzle_offset_x * facing, data.muzzle_offset.y)
+	attack_shape.position.x = _attack_hitbox_offset_x * facing
 
 	var shape := RectangleShape2D.new()
 	shape.size = data.collision_size
@@ -67,32 +77,36 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if Input.is_action_just_pressed("jump") and is_on_floor() and not _attacking:
 		velocity.y = _jump_velocity
 
+	if Input.is_action_just_pressed("attack"):
+		_start_attack()
+
 	var direction := Input.get_axis("move_left", "move_right")
-	if direction != 0.0:
+	if direction != 0.0 and not _attacking:
 		velocity.x = direction * _speed
 		facing = 1 if direction > 0.0 else -1
 		sprite.flip_h = facing < 0
 		muzzle.position.x = _muzzle_offset_x * facing
+		attack_shape.position.x = _attack_hitbox_offset_x * facing
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, _speed)
 
-	if not is_on_floor():
-		if velocity.y < 0.0:
-			if sprite.animation != &"jump":
-				sprite.play("jump")
+	if not _attacking and not _hurting:
+		if not is_on_floor():
+			if velocity.y < 0.0:
+				if sprite.animation != &"jump":
+					sprite.play("jump")
+			else:
+				if sprite.animation != &"fall":
+					sprite.play("fall")
+		elif direction != 0.0:
+			if sprite.animation != &"walk":
+				sprite.play("walk")
 		else:
-			if sprite.animation != &"fall":
-				sprite.play("fall")
-
-	elif direction != 0.0:
-		if sprite.animation != &"walk":
-			sprite.play("walk")
-	else:
-		if sprite.animation != &"idle":
-			sprite.play("idle")
+			if sprite.animation != &"idle":
+				sprite.play("idle")
 
 	move_and_slide()
 	
@@ -100,14 +114,35 @@ func _physics_process(delta: float) -> void:
 	if position.y > 450.0:
 		health.take_damage(health.current)
 
+func _start_attack() -> void:
+	if _attacking or _dead:
+		return
+	_attacking = true
+	sprite.play("attack")
+	attack_shape.disabled = false
+
+func _on_sprite_animation_finished() -> void:
+	if sprite.animation == &"attack":
+		_attacking = false
+		attack_shape.disabled = true
+	elif sprite.animation == &"hit":
+		_hurting = false
+func _on_attack_hitbox_body_entered(body: Node2D) -> void:
+	if body.has_method("take_damage"):
+		body.take_damage(attack_damage)
+
 func take_damage(amount: int) -> void:
 	if _dead or _invuln_timer > 0.0:
 		return
 	_invuln_timer = INVULN_DURATION
+	_hurting = true
+	_attacking = false
+	attack_shape.disabled = true
 	velocity.y = -120.0
 	velocity.x = -facing * 60.0
+	sprite.play("hit")
 	health.take_damage(amount)
-
+	
 func _on_died() -> void:
 	_dead = true
 	visible = false
