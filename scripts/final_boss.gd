@@ -157,6 +157,27 @@ func _localizar_jogador() -> Node2D:
 	return null
 
 
+# Metade do corpo em pixels de tela. A fase está ampliada, então 55 px
+# entre os centros nunca acontece: os corpos se encostam bem antes.
+func _meia_extensao(corpo: Node2D) -> Vector2:
+	var shape_node := corpo.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if shape_node != null and shape_node.shape is RectangleShape2D:
+		var rect := shape_node.shape as RectangleShape2D
+		return Vector2(
+			rect.size.x * 0.5 * abs(shape_node.global_scale.x),
+			rect.size.y * 0.5 * abs(shape_node.global_scale.y)
+		)
+	return Vector2.ZERO
+
+
+func _alcance_horizontal(alvo: Node2D) -> float:
+	return _meia_extensao(self).x + _meia_extensao(alvo).x + distancia_ataque
+
+
+func _alcance_vertical(alvo: Node2D) -> float:
+	return _meia_extensao(self).y + _meia_extensao(alvo).y + 40.0
+
+
 # ==============================================================================
 # LOOP PRINCIPAL DE FÍSICA E MOVIMENTO
 # ==============================================================================
@@ -207,7 +228,7 @@ func _physics_process(delta: float) -> void:
 		# --- COMPORTAMENTO NO MODO EMERGÊNCIA: DISPARO DE FOGO À DISTÂNCIA ---
 		# Assim como o inimigo atirava machado pelo timer quando distante,
 		# o boss em modo emergência dispara fogo se o jogador estiver longe
-		if modo_emergencia and distancia_absoluta > distancia_ataque:
+		if modo_emergencia and distancia_absoluta > _alcance_horizontal(alvo):
 			_timer_fogo_distancia += delta
 			if _timer_fogo_distancia >= tempo_tiro_fogo and pode_atacar:
 				_timer_fogo_distancia = 0.0
@@ -215,7 +236,7 @@ func _physics_process(delta: float) -> void:
 				return
 
 		# --- COMPORTAMENTO DE PERSEGUIÇÃO E ATAQUE CORPO A CORPO ---
-		if distancia_absoluta <= distancia_ataque:
+		if distancia_absoluta <= _alcance_horizontal(alvo):
 			# Jogador está próximo: para para bater
 			velocity.x = 0
 			if pode_atacar:
@@ -305,7 +326,7 @@ func _ativar_golpe() -> void:
 		if alvo != null:
 			var diff = alvo.global_position - global_position
 			var esta_na_frente = (diff.x * direcao) >= -10.0
-			var dentro_alcance = abs(diff.x) <= alcance_corte and abs(diff.y) <= 50.0
+			var dentro_alcance = abs(diff.x) <= _alcance_horizontal(alvo) + alcance_corte and abs(diff.y) <= _alcance_vertical(alvo)
 			if esta_na_frente and dentro_alcance:
 				_aplicar_dano_no_alvo(alvo)
 

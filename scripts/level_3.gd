@@ -7,7 +7,7 @@ func _ready() -> void:
 	var camera := player.get_node_or_null("Camera2D")
 	if camera == null:
 		return
-	camera.limit_right = 4200
+	camera.limit_right = 6000
 	camera.limit_bottom = 1100
 
 func _process(delta: float) -> void:
