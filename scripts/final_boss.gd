@@ -36,6 +36,10 @@ extends CharacterBody2D
 @export var cena_fogo: PackedScene = preload("res://scenes/fire.tscn")     # Projétil de fogo (estilo machado)
 @export var tempo_tiro_fogo: float = 2.2              # Intervalo para atirar fogo à distância
 
+@export_group("Tela Final de Vitória")
+@export var cena_vitoria: String = "res://scenes/victory.tscn"            # Tela final "Você salvou a floresta"
+@export var delay_tela_final: float = 1.6                                 # Pausa dramática antes da tela final
+
 const INVULN_DURATION: float = 0.4                    # Duração do piscar ao levar dano
 
 # ==============================================================================
@@ -371,10 +375,27 @@ func _on_sprite_animation_finished() -> void:
 
 	elif sprite.animation == "hit":
 		if _dead:
-			queue_free()
+			_finalizar_batalha()
 		else:
 			if sprite.animation != "attack":
 				sprite.play("idle")
+
+
+# ------------------------------------------------------------------------------
+# Finaliza a batalha ao derrotar o Boss e exibe a tela de vitória
+# ------------------------------------------------------------------------------
+func _finalizar_batalha() -> void:
+	# Oculta suavemente o boss antes de transicionar
+	if sprite != null:
+		var tween = create_tween()
+		tween.tween_property(sprite, "modulate:a", 0.0, 0.8)
+
+	await get_tree().create_timer(delay_tela_final).timeout
+
+	if cena_vitoria != "" and ResourceLoader.exists(cena_vitoria):
+		get_tree().change_scene_to_file(cena_vitoria)
+	else:
+		queue_free()
 
 
 func _iniciar_cooldown_manual(duracao: float) -> void:
