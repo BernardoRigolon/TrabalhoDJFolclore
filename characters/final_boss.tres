@@ -1,0 +1,90 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bcfydi4comyhe"]
+
+[ext_resource type="Texture2D" uid="uid://b7af8x6lbfx57" path="res://assets/boss_sprites_separados/attack/attack_0.png" id="1_wcbn3"]
+[ext_resource type="Texture2D" uid="uid://14q2m2e57gj3" path="res://assets/boss_sprites_separados/attack/attack_1.png" id="2_t61ls"]
+[ext_resource type="Texture2D" uid="uid://od7b0vwpm3x8" path="res://assets/boss_sprites_separados/attack/attack_2.png" id="3_qkfb7"]
+[ext_resource type="Texture2D" uid="uid://d3tbfv8g81hki" path="res://assets/boss_sprites_separados/hit/hit_1.png" id="4_2o35p"]
+[ext_resource type="Texture2D" uid="uid://c6n0sup1nxbnh" path="res://assets/boss_sprites_separados/hit/hit_2.png" id="5_sg3e5"]
+[ext_resource type="Texture2D" uid="uid://nfuk5m1eb0t7" path="res://assets/boss_sprites_separados/idle/idle_0.png" id="6_wcbn3"]
+[ext_resource type="Texture2D" uid="uid://cjg8bqsryudso" path="res://assets/boss_sprites_separados/jump/jump_0.png" id="7_x8j5x"]
+[ext_resource type="Texture2D" uid="uid://8fjjvfrqlrsh" path="res://assets/boss_sprites_separados/jump/jump_1.png" id="8_nkd5y"]
+[ext_resource type="Texture2D" uid="uid://d4ja80tfylhqr" path="res://assets/boss_sprites_separados/jump/jump_2.png" id="9_1rvnr"]
+[ext_resource type="Texture2D" uid="uid://q8lerfy7ajjt" path="res://assets/boss_sprites_separados/jump/jump_3.png" id="10_ratrp"]
+[ext_resource type="Texture2D" uid="uid://dl0cm11y473nk" path="res://assets/boss_sprites_separados/run/run_0.png" id="11_qkau6"]
+[ext_resource type="Texture2D" uid="uid://htxbp0ri26bt" path="res://assets/boss_sprites_separados/run/run_1.png" id="12_si3hf"]
+[ext_resource type="Texture2D" uid="uid://433ki5ctc8fe" path="res://assets/boss_sprites_separados/run/run_2.png" id="13_dbnmo"]
+[ext_resource type="Texture2D" uid="uid://d26qofm5bxj1r" path="res://assets/boss_sprites_separados/run/run_3.png" id="14_kbgxt"]
+[ext_resource type="Texture2D" uid="uid://ntf5mrqdfjp2" path="res://assets/boss_sprites_separados/run/run_4.png" id="15_fw1js"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wcbn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_t61ls")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qkfb7")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_2o35p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_sg3e5")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_wcbn3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_x8j5x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_nkd5y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_1rvnr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ratrp")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_qkau6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_si3hf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_dbnmo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_kbgxt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_fw1js")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]

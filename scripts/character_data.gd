@@ -13,3 +13,4 @@ extends Resource
 @export var jump_velocity: float = -270.0
 @export var max_health: int = 28
 @export var default_facing: int = 1
+@export var projectile_scene: PackedScene = null

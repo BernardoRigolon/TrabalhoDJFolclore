@@ -36,6 +36,7 @@ func _ready() -> void:
 
 	health.died.connect(_on_died)
 	sprite.animation_finished.connect(_on_sprite_animation_finished)
+	sprite.frame_changed.connect(_on_sprite_frame_changed)
 	attack_hitbox.body_entered.connect(_on_attack_hitbox_body_entered)
 
 func apply_character(data: CharacterData) -> void:
@@ -119,7 +120,15 @@ func _start_attack() -> void:
 		return
 	_attacking = true
 	sprite.play("attack")
-	attack_shape.disabled = false
+	if character == null or character.projectile_scene == null:
+		attack_shape.disabled = false
+		
+func _shoot_projectile() -> void:
+	var proj = character.projectile_scene.instantiate()
+	get_parent().add_child(proj)
+	proj.global_position = muzzle.global_position
+	proj.direcao = facing
+	proj.lancador = self
 
 func _on_sprite_animation_finished() -> void:
 	if sprite.animation == &"attack":
@@ -127,6 +136,18 @@ func _on_sprite_animation_finished() -> void:
 		attack_shape.disabled = true
 	elif sprite.animation == &"hit":
 		_hurting = false
+		
+func _on_sprite_frame_changed() -> void:
+	if not _attacking:
+		return
+	if sprite.animation != &"attack":
+		return
+	if character == null or character.projectile_scene == null:
+		return
+	var ultimo := sprite.sprite_frames.get_frame_count(&"attack") - 1
+	if sprite.frame == ultimo:
+		_shoot_projectile()
+		
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
 		body.take_damage(attack_damage)

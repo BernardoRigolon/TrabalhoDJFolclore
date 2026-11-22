@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://012gqu5qve4i"]
+
+[ext_resource type="Script" uid="uid://c477aw5hx550g" path="res://scripts/final_boss.gd" id="1_as6se"]
+[ext_resource type="SpriteFrames" uid="uid://bcfydi4comyhe" path="res://characters/final_boss.tres" id="1_p376j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ohgnf"]
+size = Vector2(98, 138)
+
+[node name="final_boss" type="CharacterBody2D" unique_id=1883791548]
+scale = Vector2(0.4, 0.4)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_as6se")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=156319334]
+sprite_frames = ExtResource("1_p376j")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=455638023]
+position = Vector2(-1, -1)
+shape = SubResource("RectangleShape2D_ohgnf")
+
+[node name="Timer" type="Timer" parent="." unique_id=513401240]
+process_callback = 0
+wait_time = 2.0
+autostart = true
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=38654477]
+target_position = Vector2(0, 20)
+
+[node name="PontoTiro" type="Marker2D" parent="." unique_id=152280261]
+position = Vector2(70, -10)
