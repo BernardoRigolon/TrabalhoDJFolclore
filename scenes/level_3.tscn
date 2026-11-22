@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://nqco1c3562dc"]
 
-[ext_resource type="Texture2D" uid="uid://d2aybjuvnw2sl" path="res://assets/background.png" id="1_1pn4d"]
+[ext_resource type="Texture2D" uid="uid://d05pb2g1c332i" path="res://assets/fase3_floresta_queimada.jpg" id="1_1pn4d"]
 [ext_resource type="Script" uid="uid://b436mo47nn65f" path="res://scripts/level_3.gd" id="1_hn12h"]
 [ext_resource type="PackedScene" uid="uid://bimnmhjac1n62" path="res://scenes/player.tscn" id="2_ah8om"]
 [ext_resource type="Texture2D" uid="uid://c32dbufrbhyx4" path="res://assets/tileset.png" id="2_tileset"]
@@ -45,19 +45,9 @@ script = ExtResource("1_hn12h")
 
 [node name="Background" type="Node2D" parent="." unique_id=1634639292]
 
-[node name="Bg1" type="Sprite2D" parent="Background" unique_id=219455688]
-position = Vector2(128, 120)
-scale = Vector2(2, 1)
-texture = ExtResource("1_1pn4d")
-
-[node name="Bg2" type="Sprite2D" parent="Background" unique_id=1994484340]
-position = Vector2(384, 120)
-scale = Vector2(2, 1)
-texture = ExtResource("1_1pn4d")
-
-[node name="Bg3" type="Sprite2D" parent="Background" unique_id=1903405188]
-position = Vector2(640, 120)
-scale = Vector2(2, 1)
+[node name="Bg" type="Sprite2D" parent="Background" unique_id=219455688]
+position = Vector2(321, 96.33335)
+scale = Vector2(0.45924482, 0.39768517)
 texture = ExtResource("1_1pn4d")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=290677396]
