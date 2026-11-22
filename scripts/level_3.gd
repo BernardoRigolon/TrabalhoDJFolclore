@@ -8,7 +8,7 @@ func _ready() -> void:
 	if camera == null:
 		return
 	camera.limit_right = 4200
-	camera.limit_bottom = 1400
+	camera.limit_bottom = 1100
 
 func _process(delta: float) -> void:
 	pass
