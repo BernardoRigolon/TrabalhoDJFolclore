@@ -40,6 +40,7 @@ var _singing: bool = false
 var _in_water: bool = false
 var _sing_cooldown_timer: float = 0.0
 var _som_lanca: AudioStreamPlayer
+var _som_soco: AudioStreamPlayer
 var _som_dano: AudioStreamPlayer
 var sing_area: Area2D
 var water_detector: Area2D
@@ -59,6 +60,10 @@ func _ready() -> void:
 	_som_lanca = AudioStreamPlayer.new()
 	_som_lanca.stream = load("res://assets/sfx/spear_thrust.mp3")
 	add_child(_som_lanca)
+
+	_som_soco = AudioStreamPlayer.new()
+	_som_soco.stream = load("res://assets/sfx/melee_punch.mp3")
+	add_child(_som_soco)
 
 	_som_dano = AudioStreamPlayer.new()
 	_som_dano.stream = load("res://assets/sfx/hurt.mp3")
@@ -202,6 +207,8 @@ func _start_attack() -> void:
 	if character == null or character.projectile_scene == null:
 		attack_shape.disabled = false
 		_varrer_golpe()
+		if _som_soco != null and _som_soco.stream != null:
+			_som_soco.play()
 
 func _tocar_ataque() -> void:
 	_ignorando_fim_ataque = true
