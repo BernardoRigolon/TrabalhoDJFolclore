@@ -14,3 +14,4 @@ extends Resource
 @export var max_health: int = 28
 @export var default_facing: int = 1
 @export var projectile_scene: PackedScene = null
+@export var invert_horizontal_movement: bool = false

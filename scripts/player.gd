@@ -4,6 +4,7 @@ const INVULN_DURATION: float = 0.8
 
 @export var character: CharacterData
 @export var attack_damage: int = 1
+@export var invert_horizontal_movement: bool = false
 
 @export_group("Tela de Game Over")
 @export var cena_game_over: String = "res://scenes/game_over.tscn"
@@ -45,6 +46,7 @@ func _ready() -> void:
 
 func apply_character(data: CharacterData) -> void:
 	character = data
+	invert_horizontal_movement = data.invert_horizontal_movement or data.id == &"curupira" or data.id == "curupira"
 	_speed = data.speed
 	_jump_velocity = data.jump_velocity
 	facing = data.default_facing
@@ -89,7 +91,9 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("attack"):
 		_start_attack()
 
-	var direction := Input.get_axis("move_left", "move_right")
+	var is_inverted: bool = invert_horizontal_movement or (character != null and (character.id == &"curupira" or character.id == "curupira" or character.invert_horizontal_movement))
+	var raw_direction := Input.get_axis("move_left", "move_right")
+	var direction := -raw_direction if is_inverted else raw_direction
 	if direction != 0.0 and not _attacking:
 		velocity.x = direction * _speed
 		facing = 1 if direction > 0.0 else -1
