@@ -1,11 +1,11 @@
-[gd_scene format=4 uid="uid://713rrag1xn1f"]
+[gd_scene format=4 uid="uid://nqco1c3562dc"]
 
 [ext_resource type="Texture2D" uid="uid://d2aybjuvnw2sl" path="res://assets/background.png" id="1_1pn4d"]
 [ext_resource type="Script" uid="uid://b436mo47nn65f" path="res://scripts/level_3.gd" id="1_hn12h"]
 [ext_resource type="PackedScene" uid="uid://bimnmhjac1n62" path="res://scenes/player.tscn" id="2_ah8om"]
 [ext_resource type="Texture2D" uid="uid://c32dbufrbhyx4" path="res://assets/tileset.png" id="2_tileset"]
 [ext_resource type="Resource" uid="uid://b4ymfysdc2vjs" path="res://characters/curupira.tres" id="3_p6vls"]
-[ext_resource type="PackedScene" uid="uid://ch2eeph3w3aba" path="res://scenes/enemy.tscn" id="4_hhfj6"]
+[ext_resource type="PackedScene" uid="uid://012gqu5qve4i" path="res://characters/final_boss.tscn" id="6_p6vls"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4nkto"]
 texture = ExtResource("2_tileset")
@@ -75,5 +75,5 @@ position = Vector2(107.00001, 189.33334)
 scale = Vector2(0.2, 0.2)
 character = ExtResource("3_p6vls")
 
-[node name="enemy" parent="." unique_id=739590553 instance=ExtResource("4_hhfj6")]
-position = Vector2(356.33334, 187.66669)
+[node name="final_boss" parent="." unique_id=1883791548 instance=ExtResource("6_p6vls")]
+position = Vector2(372.6667, 184)
