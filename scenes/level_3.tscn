@@ -46,8 +46,8 @@ script = ExtResource("1_hn12h")
 [node name="Background" type="Node2D" parent="." unique_id=1634639292]
 
 [node name="Bg" type="Sprite2D" parent="Background" unique_id=219455688]
-position = Vector2(321, 96.33335)
-scale = Vector2(0.45924482, 0.39768517)
+position = Vector2(325.00003, 178.00002)
+scale = Vector2(0.5337077, 0.5247106)
 texture = ExtResource("1_1pn4d")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=290677396]
