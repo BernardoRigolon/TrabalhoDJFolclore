@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://0g7eosgul5q0" path="res://scripts/player.gd" id="1_y4r1p"]
 [ext_resource type="Resource" uid="uid://bxs1qlq3fknnu" path="res://characters/saci/saci.tres" id="2_3v2ag"]
+[ext_resource type="AudioStream" uid="uid://bqm6gajy7xjax" path="res://assets/audio/alphix-game-over-417465.mp3" id="4_dqkch"]
 [ext_resource type="Script" uid="uid://dx4jmlaga83fa" path="res://scripts/health.gd" id="10_4r5pv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5hph3"]
@@ -51,3 +52,6 @@ monitorable = false
 position = Vector2(115.5, -3)
 shape = SubResource("RectangleShape2D_wyt5f")
 disabled = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=455277385]
+stream = ExtResource("4_dqkch")

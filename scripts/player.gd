@@ -6,6 +6,7 @@ const SING_COOLDOWN: float = 1.0
 @export var character: CharacterData
 @export var attack_damage: int = 1
 @export var altura_morte: float = 450.0
+@export var invert_horizontal_movement: bool = false
 
 @export_group("Tela de Game Over")
 @export var cena_game_over: String = "res://scenes/game_over.tscn"
@@ -76,6 +77,7 @@ func _ready() -> void:
 
 func apply_character(data: CharacterData) -> void:
 	character = data
+	invert_horizontal_movement = data.invert_horizontal_movement or data.id == &"curupira" or data.id == "curupira"
 	_speed = data.speed
 	_jump_velocity = data.jump_velocity
 	facing = data.default_facing
@@ -139,7 +141,9 @@ func _physics_process(delta: float) -> void:
 		if animacao_parou or _attack_time >= _attack_limit:
 			_encerrar_ataque(_ataque_id)
 
-	var direction := Input.get_axis("move_left", "move_right")
+	var is_inverted: bool = invert_horizontal_movement or (character != null and (character.id == &"curupira" or character.id == "curupira" or character.invert_horizontal_movement))
+	var raw_direction := Input.get_axis("move_left", "move_right")
+	var direction := -raw_direction if is_inverted else raw_direction
 	if _in_water and not _attacking and not _singing:
 		var vertical := Input.get_axis("move_up", "move_down")
 		if vertical == 0.0 and Input.is_action_pressed("jump"):

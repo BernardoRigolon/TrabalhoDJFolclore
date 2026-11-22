@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/game_over.gd" id="1_game_over"]
 [ext_resource type="Texture2D" uid="uid://d05pb2g1c332i" path="res://assets/fase3_floresta_queimada.jpg" id="2_burned_forest"]
+[ext_resource type="AudioStream" path="res://assets/audio/alphix-game-over-417465.mp3" id="3_game_over_audio"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ember_normal"]
 bg_color = Color(0.24, 0.08, 0.07, 0.9)
@@ -47,6 +48,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_game_over")
+
+[node name="GameOverAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_game_over_audio")
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
