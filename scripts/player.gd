@@ -5,6 +5,10 @@ const INVULN_DURATION: float = 0.8
 @export var character: CharacterData
 @export var attack_damage: int = 1
 
+@export_group("Tela de Game Over")
+@export var cena_game_over: String = "res://scenes/game_over.tscn"
+@export var delay_game_over: float = 1.0
+
 @onready var muzzle: Marker2D = $Muzzle
 @onready var sprite: AnimatedSprite2D = $Sprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
@@ -171,3 +175,10 @@ func _on_died() -> void:
 	_dead = true
 	visible = false
 	set_physics_process(false)
+	attack_shape.set_deferred("disabled", true)
+	_finalizar_game_over()
+
+func _finalizar_game_over() -> void:
+	await get_tree().create_timer(delay_game_over).timeout
+	if cena_game_over != "" and ResourceLoader.exists(cena_game_over):
+		get_tree().change_scene_to_file(cena_game_over)
