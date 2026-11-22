@@ -39,7 +39,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="Level1to2" type="Control" unique_id=176517514]
+[node name="Level2to3" type="Control" unique_id=176517514]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
