@@ -15,6 +15,10 @@ region = Rect2(225, 708, 205, 314)
 atlas = ExtResource("2_tlfp7")
 region = Rect2(430, 708, 205, 314)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_tlfp7"]
+atlas = ExtResource("2_tlfp7")
+region = Rect2(635, 682, 450, 341)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_22j5n"]
 atlas = ExtResource("2_tlfp7")
 region = Rect2(475, 355, 180, 280)
@@ -55,6 +59,14 @@ region = Rect2(10, 350, 152, 280)
 atlas = ExtResource("2_tlfp7")
 region = Rect2(162, 350, 152, 280)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_2r10r"]
+atlas = ExtResource("2_tlfp7")
+region = Rect2(845, 355, 200, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uktnu"]
+atlas = ExtResource("2_tlfp7")
+region = Rect2(1060, 340, 200, 300)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiiq7"]
 atlas = ExtResource("2_tlfp7")
 region = Rect2(592, 55, 236, 242)
@@ -74,6 +86,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xlkrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tlfp7")
 }],
 "loop": 0,
 "name": &"attack",
@@ -131,6 +146,17 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_2r10r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uktnu")
+}],
+"loop": 0,
+"name": &"sing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_wiiq7")
 }, {
 "duration": 1.0,
@@ -146,6 +172,6 @@ script = ExtResource("1_leoxh")
 display_name = "Iara"
 sprite_frames = SubResource("SpriteFrames_leoxh")
 node_scale = 1.0
-speed = 200.0
+speed = 500.0
 jump_velocity = -520.0
 metadata/_custom_type_script = "uid://cm05k5u7j5qt4"

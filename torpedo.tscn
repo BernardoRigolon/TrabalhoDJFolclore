@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://28n0p0ufladf"]
+
+[ext_resource type="Script" uid="uid://rxfujadkagwk" path="res://torpedo.gd" id="1_uxf5w"]
+[ext_resource type="Texture2D" uid="uid://g74scp6b2p2x" path="res://assets/torpedo.png" id="2_7xtdt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ongux"]
+atlas = ExtResource("2_7xtdt")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obqh4"]
+atlas = ExtResource("2_7xtdt")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gs7b2"]
+atlas = ExtResource("2_7xtdt")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4ydo"]
+atlas = ExtResource("2_7xtdt")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dcfs8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ongux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obqh4")
+}],
+"loop": 0,
+"name": &"explode",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gs7b2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4ydo")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ef54e"]
+
+[node name="Torpedo" type="Area2D" unique_id=418111296]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_uxf5w")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1183371062]
+sprite_frames = SubResource("SpriteFrames_dcfs8")
+animation = &"explode"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1763195886]
+shape = SubResource("RectangleShape2D_ef54e")
