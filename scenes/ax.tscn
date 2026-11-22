@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://123wawdm3oo0"]
 
 [ext_resource type="Texture2D" uid="uid://bbxaedg0w48sm" path="res://assets/lenhador_sprites_separados/projectile/axe_projectile.png" id="1_syj88"]
-[ext_resource type="Script" uid="uid://bruyyttjd7phv" path="res://scripts/ax.gd" id="1_uqmhd"]
+[ext_resource type="Script" uid="uid://bruyyttjd7phv" path="res://scripts/projectile.gd" id="1_uqmhd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uqmhd"]
 size = Vector2(104, 80)
 
-[node name="ax" type="Area2D" unique_id=1184149954]
+[node name="projectile" type="Area2D" unique_id=1184149954]
 scale = Vector2(0.2, 0.2)
 collision_layer = 4
-collision_mask = 3
+collision_mask = 7
 script = ExtResource("1_uqmhd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1508101780]

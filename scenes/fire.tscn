@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c3fogo00proj1"]
+
+[ext_resource type="Texture2D" uid="uid://bjlkj2nhx5tg6" path="res://assets/boss_sprites_separados/attack_emergencia/attack_emergencia_1.png" id="1_fire_base"]
+[ext_resource type="Script" uid="uid://bruyyttjd7phv" path="res://scripts/projectile.gd" id="2_proj_script"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flame"]
+atlas = ExtResource("1_fire_base")
+region = Rect2(110, 35, 95, 85)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fire"]
+size = Vector2(90, 70)
+
+[node name="fire" type="Area2D" unique_id=1184149959]
+scale = Vector2(0.3, 0.3)
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("2_proj_script")
+textura = SubResource("AtlasTexture_flame")
+velocidade = 260.0
+dano = 1
+velocidade_rotacao = 0.0
+flip_sprite_com_direcao = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1508101789]
+texture = SubResource("AtlasTexture_flame")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1454310319]
+shape = SubResource("RectangleShape2D_fire")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=660241239]
+rect = Rect2(-60, -40, 120, 80)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

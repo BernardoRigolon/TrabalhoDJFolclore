@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://dd7rpcjfgcwdk"]
+
+[ext_resource type="Script" uid="uid://d0xr5p07mr3dv" path="res://scripts/victory.gd" id="1_victory"]
+[ext_resource type="Texture2D" uid="uid://d2aybjuvnw2sl" path="res://assets/background.png" id="2_bg"]
+
+[node name="Victory" type="Control" unique_id=166368611]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_victory")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1377773983]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="." unique_id=789528487]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.08, 0.04, 0.65)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=579760809]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center" unique_id=2134621486]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Center/VBox" unique_id=1965335397]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.75, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 42
+text = "Você salvou a floresta!"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/VBox" unique_id=653122787]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.92, 0.75, 1)
+theme_override_font_sizes/font_size = 18
+text = "O Mecha foi derrotado e a natureza voltou a florescer."
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Center/VBox" unique_id=634794699]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RestartButton" type="Button" parent="Center/VBox" unique_id=653531512]
+custom_minimum_size = Vector2(230, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "Jogar Novamente"
+
+[node name="QuitButton" type="Button" parent="Center/VBox" unique_id=1987845394]
+custom_minimum_size = Vector2(230, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+text = "Sair"
+
+[node name="Hints" type="Label" parent="." unique_id=2002488745]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -48.0
+offset_right = 220.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.85, 0.85)
+theme_override_font_sizes/font_size = 14
+text = "Obrigado por jogar Combate Folclórico!"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Center/VBox/RestartButton" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Center/VBox/QuitButton" to="." method="_on_quit_pressed"]
