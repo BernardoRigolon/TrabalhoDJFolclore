@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bimnmhjac1n62"]
 
 [ext_resource type="Script" uid="uid://0g7eosgul5q0" path="res://scripts/player.gd" id="1_y4r1p"]
-[ext_resource type="Resource" uid="uid://bxs1qlq3fknnu" path="res://characters/saci.tres" id="2_3v2ag"]
+[ext_resource type="Resource" uid="uid://bxs1qlq3fknnu" path="res://characters/saci/saci.tres" id="2_3v2ag"]
 [ext_resource type="Script" uid="uid://dx4jmlaga83fa" path="res://scripts/health.gd" id="10_4r5pv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5hph3"]
@@ -24,7 +24,11 @@ position = Vector2(39, -4.5)
 shape = SubResource("RectangleShape2D_5hph3")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1231353632]
-offset = Vector2(360, -180)
+zoom = Vector2(0.6, 0.6)
+limit_left = 0
+limit_top = 0
+limit_right = 3258
+limit_bottom = 1086
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1806657303]
 position = Vector2(56, -2)

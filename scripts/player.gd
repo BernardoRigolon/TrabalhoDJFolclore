@@ -111,8 +111,9 @@ func _physics_process(delta: float) -> void:
 				sprite.play("idle")
 
 	move_and_slide()
+	
 
-	if position.y > 280.0:
+	if position.y > 450.0:
 		health.take_damage(health.current)
 
 func _start_attack() -> void:
