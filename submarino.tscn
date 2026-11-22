@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://flmv3jafjl1d"]
+
+[ext_resource type="Script" uid="uid://dyam6u3bagnms" path="res://submarino.gd" id="1_ryhok"]
+[ext_resource type="Texture2D" uid="uid://bnkaf54gpyef0" path="res://assets/inimigo_submarino.png" id="2_mkyqo"]
+[ext_resource type="Script" uid="uid://dx4jmlaga83fa" path="res://scripts/health.gd" id="3_y215y"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f4kvc"]
+radius = 12.0
+height = 34.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xt84v"]
+atlas = ExtResource("2_mkyqo")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aec5m"]
+atlas = ExtResource("2_mkyqo")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqvc6"]
+atlas = ExtResource("2_mkyqo")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8631"]
+atlas = ExtResource("2_mkyqo")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_anru5"]
+atlas = ExtResource("2_mkyqo")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8sera"]
+atlas = ExtResource("2_mkyqo")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dvgi0"]
+atlas = ExtResource("2_mkyqo")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmp08"]
+atlas = ExtResource("2_mkyqo")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nq47r"]
+atlas = ExtResource("2_mkyqo")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ef54e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xt84v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aec5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tqvc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8631")
+}],
+"loop": 0,
+"name": &"explode",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_anru5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sera")
+}],
+"loop": 1,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dvgi0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jmp08")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nq47r")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ef54e"]
+radius = 497.02515
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dcfs8"]
+radius = 26.0
+height = 70.0
+
+[node name="submarino" type="CharacterBody2D" unique_id=1117153056]
+collision_layer = 4
+script = ExtResource("1_ryhok")
+surface_y = 300.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=562733826]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_f4kvc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1621120628]
+sprite_frames = SubResource("SpriteFrames_ef54e")
+animation = &"explode"
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1395203557]
+scale = Vector2(0.4, 0.4)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1809293143]
+shape = SubResource("CircleShape2D_ef54e")
+
+[node name="Health" type="Node" parent="." unique_id=189310597]
+script = ExtResource("3_y215y")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1275888727]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1005093634]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_dcfs8")

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dr25fuvdhna2v"]
+
+[ext_resource type="Script" uid="uid://vdliwft112ik" path="res://scenes/iara.gd" id="1_np4ri"]
+[ext_resource type="Resource" uid="uid://cmn7ropxgr8b6" path="res://scenes/iara.tres" id="2_11tr4"]
+[ext_resource type="Script" uid="uid://dx4jmlaga83fa" path="res://scripts/health.gd" id="3_k6g55"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5hph3"]
+size = Vector2(82, 197)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ef54e"]
+animations = []
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wyt5f"]
+size = Vector2(155, 193)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ef54e"]
+radius = 687.4547
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ef54e"]
+size = Vector2(82, 196)
+
+[node name="Iara" type="CharacterBody2D" unique_id=1617110210 groups=["player"]]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_np4ri")
+character = ExtResource("2_11tr4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=684003063]
+position = Vector2(39, -4.5)
+shape = SubResource("RectangleShape2D_5hph3")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1231353632]
+offset = Vector2(360, -180)
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1806657303]
+position = Vector2(56, -2)
+sprite_frames = SubResource("SpriteFrames_ef54e")
+animation = &""
+flip_h = true
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=229337833]
+position = Vector2(12, -2)
+
+[node name="Health" type="Node" parent="." unique_id=1556404957]
+script = ExtResource("3_k6g55")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=1318299302]
+collision_layer = 8
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=1202923937]
+position = Vector2(140.5, 11.5)
+shape = SubResource("RectangleShape2D_wyt5f")
+disabled = true
+
+[node name="SingArea" type="Area2D" parent="." unique_id=1472096464]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SingArea" unique_id=447402064]
+position = Vector2(26, 8)
+shape = SubResource("CircleShape2D_ef54e")
+
+[node name="WaterDetector" type="Area2D" parent="." unique_id=1020896861]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WaterDetector" unique_id=390051830]
+position = Vector2(39, -5)
+shape = SubResource("RectangleShape2D_ef54e")
