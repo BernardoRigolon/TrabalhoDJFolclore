@@ -68,6 +68,7 @@ var player: Node2D = null                             # Referência em cache par
 var hitbox_motosserra: Area2D = null
 var hitbox_shape: CollisionShape2D = null
 var _som_dano: AudioStreamPlayer
+var _som_motosserra: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -97,6 +98,10 @@ func _ready() -> void:
 	_som_dano = AudioStreamPlayer.new()
 	_som_dano.stream = load("res://assets/sfx/boss_damage.mp3")
 	add_child(_som_dano)
+
+	_som_motosserra = AudioStreamPlayer.new()
+	_som_motosserra.stream = load("res://assets/sfx/motosserra.mp3")
+	add_child(_som_motosserra)
 
 	if sprite != null:
 		sprite.play("idle")
@@ -291,6 +296,8 @@ func _iniciar_ataque_corpo_a_corpo() -> void:
 
 	if sprite != null:
 		sprite.play("attack")
+	if _som_motosserra != null:
+		_som_motosserra.play()
 
 
 # Inicia o ataque com disparo de fogo à distância (modo emergência)

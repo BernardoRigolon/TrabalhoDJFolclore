@@ -41,6 +41,7 @@ var _hurt_timer: float = 0.0
 var _stun_timer: float = 0.0
 var _invuln_timer: float = 0.0
 var _som_dano: AudioStreamPlayer
+var _som_tiro: AudioStreamPlayer
 var _shoot_timer: float = 0.8
 var _in_water: bool = true
 var _time: float = 0.0
@@ -60,6 +61,10 @@ func _ready() -> void:
 	_som_dano = AudioStreamPlayer.new()
 	_som_dano.stream = load("res://assets/sfx/punch.mp3")
 	add_child(_som_dano)
+
+	_som_tiro = AudioStreamPlayer.new()
+	_som_tiro.stream = load("res://assets/sfx/submarine_shot.mp3")
+	add_child(_som_tiro)
 
 	health.max_health = max_health
 	health.current = max_health
@@ -177,6 +182,8 @@ func _fire() -> void:
 	torpedo.damage = torpedo_damage
 	get_parent().add_child(torpedo)
 	torpedo.global_position = muzzle.global_position
+	if _som_tiro != null and _som_tiro.stream != null:
+		_som_tiro.play()
 
 
 # DETECÇÃO DO PLAYER
