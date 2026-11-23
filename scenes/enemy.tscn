@@ -111,7 +111,7 @@ process_callback = 0
 wait_time = 2.0
 autostart = true
 
-[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1359036926]
+[node name="EdgeDetector" type="RayCast2D" parent="." unique_id=1359036926]
 target_position = Vector2(0, 20)
 
 [node name="PontoTiro" type="Marker2D" parent="." unique_id=1553778813]

@@ -15490,12 +15490,16 @@ position = Vector2(424, 316.3333)
 scale = Vector2(0.27, 0.27)
 
 [node name="enemy2" parent="." unique_id=1648506196 instance=ExtResource("5_4nkto")]
-position = Vector2(54.666668, 168.99998)
+position = Vector2(74.33333, 152.66667)
 scale = Vector2(0.27, 0.27)
 
 [node name="enemy3" parent="." unique_id=1202721253 instance=ExtResource("5_4nkto")]
 position = Vector2(666.3333, 243)
 scale = Vector2(0.27, 0.27)
+
+[node name="enemy4" parent="." unique_id=565356384 instance=ExtResource("5_4nkto")]
+position = Vector2(373.33334, 187.33334)
+scale = Vector2(0.27000004, 0.27000004)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=125899894]
 z_index = -1
