@@ -130,15 +130,15 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -260.0
+offset_left = -460.0
 offset_top = -48.0
-offset_right = 260.0
+offset_right = 460.0
 offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_color = Color(0.85, 0.92, 0.82, 0.85)
 theme_override_font_sizes/font_size = 14
-text = "A/D ou ←/→ mover  ·  Espaço pular  ·  Z / P atacar"
+text = "A/D ou ←/→ mover  ·  Espaço pular  ·  Z / P atacar  ·  Aperte O ou X para cantar"
 horizontal_alignment = 1
 
 [connection signal="pressed" from="Center/VBox/PlayButton" to="." method="_on_play_pressed"]

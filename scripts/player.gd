@@ -206,10 +206,10 @@ func _start_attack() -> void:
 	_attack_limit = _duracao_animacao(&"attack") + 0.05
 	_tocar_ataque()
 	if character == null or character.projectile_scene == null:
-		attack_shape.disabled = false
-		_varrer_golpe()
-		if _som_soco != null and _som_soco.stream != null:
-			_som_soco.play()
+		if _eh_iara():
+			attack_shape.disabled = true
+		else:
+			_liberar_golpe_corpo()
 
 func _tocar_ataque() -> void:
 	_ignorando_fim_ataque = true
@@ -325,11 +325,30 @@ func _on_sprite_frame_changed() -> void:
 		return
 	if sprite.animation != &"attack":
 		return
+	var ultimo := sprite.sprite_frames.get_frame_count(&"attack") - 1
+	if sprite.frame != ultimo:
+		return
+	if _eh_iara():
+		_liberar_golpe_corpo()
+		return
 	if character == null or character.projectile_scene == null:
 		return
-	var ultimo := sprite.sprite_frames.get_frame_count(&"attack") - 1
-	if sprite.frame == ultimo:
-		_shoot_projectile()
+	_shoot_projectile()
+
+func _eh_iara() -> bool:
+	if sing_area != null:
+		return true
+	if character == null:
+		return false
+	if character.id == &"iara" or str(character.id) == "iara":
+		return true
+	return character.display_name == "Iara"
+
+func _liberar_golpe_corpo() -> void:
+	attack_shape.disabled = false
+	_varrer_golpe()
+	if _som_soco != null and _som_soco.stream != null:
+		_som_soco.play()
 		
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 	_aplicar_golpe(body)
