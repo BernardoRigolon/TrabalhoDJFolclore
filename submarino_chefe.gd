@@ -8,7 +8,7 @@ const INVULN_DURATION: float = 0.4
 const STUN_TINT: Color = Color(0.6, 0.8, 1.0)
 
 @export var torpedo_scene: PackedScene
-@export var max_health: int = 30
+@export var max_health: int = 40
 @export var speed: float = 38.0
 @export var acceleration: float = 90.0
 @export var friction: float = 80.0

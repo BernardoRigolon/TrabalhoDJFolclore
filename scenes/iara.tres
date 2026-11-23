@@ -169,6 +169,7 @@ animations = [{
 
 [resource]
 script = ExtResource("1_leoxh")
+id = &"iara"
 display_name = "Iara"
 sprite_frames = SubResource("SpriteFrames_leoxh")
 node_scale = 1.0

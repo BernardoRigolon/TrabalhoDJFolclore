@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://by5ssnrjs7us3"]
+
+[ext_resource type="Script" uid="uid://ouogpvn4r070" path="res://scenes/level_1_to_2.gd" id="1_wr8jd"]
+[ext_resource type="Texture2D" uid="uid://bp68tydnec3jn" path="res://assets/Caverna Pixelada de Ruínas Antigas.png" id="2_jk66f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.1, 0.25, 0.12, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.32, 0.62, 0.35, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.06, 0.16, 0.08, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.5, 0.26, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.18, 0.4, 0.22, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.88, 0.45, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Level1to2" type="Control" unique_id=176517514]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wr8jd")
+
+[node name="Background" type="TextureRect" parent="." unique_id=665855022]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_jk66f")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1447431991]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.11, 0.05, 0.55)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=674746102]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center" unique_id=697483394]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Center/VBox" unique_id=269779166]
+modulate = Color(0.39215687, 0.34509805, 1, 1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.7, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.16, 0.05, 0.95)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 46
+text = "Fase 2: Caverna Subaquática"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/VBox" unique_id=140754373]
+modulate = Color(0.39215687, 0.41960785, 1, 1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.95, 0.78, 1)
+theme_override_colors/font_shadow_color = Color(0.01, 0.1, 0.03, 0.8)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 18
+text = "Saci alcançou as águas profundas. Agora é a vez de Iara defender o rio contra os invasores!"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Center/VBox" unique_id=1669898913]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayButton" type="Button" parent="Center/VBox" unique_id=1574990773]
+modulate = Color(0.39215687, 0.35686275, 1, 1)
+custom_minimum_size = Vector2(230, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.95, 0.98, 0.9, 1)
+theme_override_colors/font_focus_color = Color(1, 0.95, 0.6, 1)
+theme_override_colors/font_pressed_color = Color(0.75, 0.88, 0.7, 1)
+theme_override_colors/font_hover_color = Color(1, 0.95, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Continuar"
+
+[node name="Hints" type="Label" parent="." unique_id=429551471]
+modulate = Color(0.39215687, 0.34509805, 1, 1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -48.0
+offset_right = 460.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.85, 0.92, 0.82, 0.85)
+theme_override_font_sizes/font_size = 14
+text = "A/D ou ←/→ mover  ·  Espaço pular  ·  Z / P atacar  ·  Aperte O ou X para cantar"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Center/VBox/PlayButton" to="." method="_on_play_pressed"]

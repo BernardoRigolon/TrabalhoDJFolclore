@@ -127,7 +127,7 @@ height = 70.0
 collision_layer = 4
 script = ExtResource("1_1w0qt")
 torpedo_scene = ExtResource("2_5stvy")
-max_health = 5
+max_health = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=562733826]
 rotation = 1.5707964

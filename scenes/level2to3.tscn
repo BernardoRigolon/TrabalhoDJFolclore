@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://btunhxwqrbesl"]
+
+[ext_resource type="Script" uid="uid://b6l56uvimou2r" path="res://scenes/level_2_to_3.gd" id="1_oi53p"]
+[ext_resource type="Texture2D" uid="uid://d05pb2g1c332i" path="res://assets/fase3_floresta_queimada.jpg" id="2_oi53p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.34050125, 0.012033686, 0.024485195, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92941177, 0, 0.14901961, 0.8509804)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Level2to3" type="Control" unique_id=176517514]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oi53p")
+
+[node name="Background" type="TextureRect" parent="." unique_id=665855022]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_oi53p")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1447431991]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.11, 0.05, 0.55)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=674746102]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center" unique_id=697483394]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Center/VBox" unique_id=269779166]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76005214, 0.0679396, 0.10460179, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.16, 0.05, 0.95)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 46
+text = "Fase 3: Floresta em Chamas"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/VBox" unique_id=140754373]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7607843, 0.06666667, 0.105882354, 1)
+theme_override_colors/font_shadow_color = Color(0.01, 0.1, 0.03, 0.8)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 18
+text = "Iara conteve as invasões nas águas, mas o fogo consome a floresta sagrada. Curupira desperta para a batalha definitiva!"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Center/VBox" unique_id=1669898913]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayButton" type="Button" parent="Center/VBox" unique_id=1574990773]
+custom_minimum_size = Vector2(230, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.5873539, 0.03217181, 0.0632588, 1)
+theme_override_colors/font_pressed_color = Color(0.34050125, 0.012033686, 0.024485195, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+text = "Continuar"
+
+[node name="Hints" type="Label" parent="." unique_id=429551471]
+modulate = Color(0.39215687, 0.34509805, 1, 1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -48.0
+offset_right = 260.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1.5105822, 0, 0.1307785, 1)
+theme_override_font_sizes/font_size = 14
+text = "A/D ou ←/→ mover  ·  Espaço pular  ·  Z / P atacar"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Center/VBox/PlayButton" to="." method="_on_play_pressed"]

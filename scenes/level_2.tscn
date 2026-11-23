@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://713rrag1xn1f"]
 
-[ext_resource type="Script" uid="uid://bcndlbq5b03ab" path="res://scripts/level_1.gd" id="1_eqxsl"]
+[ext_resource type="Script" uid="uid://dvirats5jhg2v" path="res://scenes/level_2.gd" id="1_wo48x"]
 [ext_resource type="Texture2D" uid="uid://bp68tydnec3jn" path="res://assets/Caverna Pixelada de Ruínas Antigas.png" id="2_b4j7a"]
 [ext_resource type="Texture2D" uid="uid://d3604kvex2c47" path="res://assets/tileset_caverna_subaquatica_v2.png" id="3_eqxsl"]
 [ext_resource type="PackedScene" uid="uid://dr25fuvdhna2v" path="res://scenes/iara.tscn" id="5_b4j7a"]
@@ -129,7 +129,7 @@ size = Vector2(892.0856, 143.2778)
 
 [node name="level2" type="Node2D" unique_id=611036466]
 scale = Vector2(3, 3)
-script = ExtResource("1_eqxsl")
+script = ExtResource("1_wo48x")
 
 [node name="Background" type="Node2D" parent="." unique_id=1507225067]
 
