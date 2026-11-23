@@ -2,7 +2,7 @@ extends CharacterBody2D
 signal defeated
 
 const HIT_STAGGER: float = 0.08
-const SHOOT_WINDUP: float = 0.45    # tempo de "carregamento" antes do tiro
+const SHOOT_WINDUP: float = 0.05    # tempo de "carregamento" antes do tiro
 const SHOOT_RECOVER: float = 0.3    # tempo parado depois do tiro
 const INVULN_DURATION: float = 0.4
 const STUN_TINT: Color = Color(0.6, 0.8, 1.0)
@@ -55,6 +55,7 @@ var _hurt_timer: float = 0.0
 var _stun_timer: float = 0.0
 var _invuln_timer: float = 0.0
 var _som_dano: AudioStreamPlayer
+var _som_tiro: AudioStreamPlayer
 var _shoot_timer: float = 1.5     # primeiro tiro um pouco depois de ver a Iara
 var _in_water: bool = true
 var _time: float = 0.0
@@ -70,6 +71,10 @@ func _ready() -> void:
 	_som_dano = AudioStreamPlayer.new()
 	_som_dano.stream = load("res://assets/sfx/punch.mp3")
 	add_child(_som_dano)
+
+	_som_tiro = AudioStreamPlayer.new()
+	_som_tiro.stream = load("res://assets/sfx/submarine_shot.mp3")
+	add_child(_som_tiro)
 
 	health.max_health = max_health
 	health.current = max_health
@@ -194,6 +199,9 @@ func _fire() -> void:
 		return
 	if target == null or not is_instance_valid(target):
 		return
+
+	if _som_tiro != null and _som_tiro.stream != null:
+		_som_tiro.play()
 
 	var base_dir: Vector2 = (target.global_position - muzzle.global_position).normalized()
 	var shots: int = enrage_burst if _enraged else 1

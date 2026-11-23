@@ -3,6 +3,7 @@ extends CharacterBody2D
 const INVULN_DURATION: float = 0.8
 const SING_STUN_DURATION: float = 2.5
 const SING_COOLDOWN: float = 1.0
+const WATER_SINK_SPEED: float = 400.0
 @export var character: CharacterData
 @export var attack_damage: int = 1
 @export var altura_morte: float = 450.0
@@ -149,13 +150,13 @@ func _physics_process(delta: float) -> void:
 	var is_inverted: bool = invert_horizontal_movement or (character != null and (character.id == &"curupira" or character.id == "curupira" or character.invert_horizontal_movement))
 	var raw_direction := Input.get_axis("move_left", "move_right")
 	var direction := -raw_direction if is_inverted else raw_direction
-	if _in_water and not _attacking and not _singing:
-		var vertical := Input.get_axis("move_up", "move_down")
-		if vertical == 0.0 and Input.is_action_pressed("jump"):
-			vertical = -1.0
-		velocity.y = vertical * _speed
-	elif _in_water:
-		velocity.y = move_toward(velocity.y, 0.0, _speed)
+	if _in_water:
+		velocity.y = move_toward(velocity.y, WATER_SINK_SPEED, 100.0 * delta)
+		if not _attacking and not _singing:
+			if Input.is_action_pressed("move_down"):
+				velocity.y = _speed
+			elif Input.is_action_pressed("move_up") or Input.is_action_pressed("jump"):
+				velocity.y = -_speed
 
 	if direction != 0.0 and not _attacking and not _singing:
 		velocity.x = direction * _speed

@@ -1,6 +1,7 @@
 extends Node2D
 
 func _ready() -> void:
+	preload("res://scripts/music.gd").tocar()
 	var player := get_node_or_null("Player")
 	if player == null:
 		return
