@@ -33,6 +33,12 @@ shape = SubResource("RectangleShape2D_5hph3")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1231353632]
 offset = Vector2(360, -180)
+zoom = Vector2(0.56, 0.56)
+limit_left = -1000
+limit_top = 0
+limit_right = 9800
+limit_bottom = 800
+limit_smoothed = true
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1806657303]
 position = Vector2(56, -2)
