@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dr25fuvdhna2v"]
 
-[ext_resource type="Script" uid="uid://vdliwft112ik" path="res://scenes/iara.gd" id="1_np4ri"]
+[ext_resource type="Script" uid="uid://0g7eosgul5q0" path="res://scripts/player.gd" id="1_np4ri"]
 [ext_resource type="Resource" uid="uid://cmn7ropxgr8b6" path="res://scenes/iara.tres" id="2_11tr4"]
 [ext_resource type="Script" uid="uid://dx4jmlaga83fa" path="res://scripts/health.gd" id="3_k6g55"]
 [ext_resource type="AudioStream" uid="uid://bqm6gajy7xjax" path="res://assets/audio/alphix-game-over-417465.mp3" id="4_4nb8k"]
@@ -25,6 +25,7 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_np4ri")
 character = ExtResource("2_11tr4")
+altura_morte = 280.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=684003063]
 position = Vector2(39, -4.5)

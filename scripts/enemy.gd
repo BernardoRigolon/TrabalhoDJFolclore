@@ -24,6 +24,8 @@ var _invuln_timer: float = 0.0
 @onready var ponto_tiro = $PontoTiro
 @onready var timer = $Timer
 
+var _som_dano: AudioStreamPlayer
+
 func _ready():
 	direcao = direcao_inicial
 	_health = max_health
@@ -34,6 +36,10 @@ func _ready():
 	timer.stop()
 	timer.one_shot = true
 	timer.start()
+
+	_som_dano = AudioStreamPlayer.new()
+	_som_dano.stream = load("res://assets/sfx/punch.mp3")
+	add_child(_som_dano)
 
 func _physics_process(delta):
 	if _invuln_timer > 0.0:
@@ -68,6 +74,8 @@ func take_damage(amount: int) -> void:
 	velocity.x = 0
 	_invuln_timer = INVULN_DURATION
 	sprite.play("hit")
+	if _som_dano != null and _som_dano.stream != null:
+		_som_dano.play()
 
 	if _health <= 0:
 		_dead = true

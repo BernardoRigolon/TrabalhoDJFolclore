@@ -45,6 +45,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ef54e"]
+size = Vector2(12, 6)
 
 [node name="Torpedo" type="Area2D" unique_id=418111296]
 collision_layer = 0

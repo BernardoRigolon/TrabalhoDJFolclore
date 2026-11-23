@@ -67,6 +67,7 @@ var player: Node2D = null                             # Referência em cache par
 
 var hitbox_motosserra: Area2D = null
 var hitbox_shape: CollisionShape2D = null
+var _som_dano: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -92,6 +93,10 @@ func _ready() -> void:
 	# Criação da hitbox da motosserra e localização inicial do jogador
 	_configurar_hitbox_motosserra()
 	_localizar_jogador()
+
+	_som_dano = AudioStreamPlayer.new()
+	_som_dano.stream = load("res://assets/sfx/boss_damage.mp3")
+	add_child(_som_dano)
 
 	if sprite != null:
 		sprite.play("idle")
@@ -443,6 +448,8 @@ func take_damage(amount: int) -> void:
 
 	if sprite != null:
 		sprite.play("hit")
+	if _som_dano != null and _som_dano.stream != null:
+		_som_dano.play()
 
 	# Verifica se a vida chegou a 30% ou menos para acionar o Modo Emergência
 	var porcentagem_restante: float = float(_health) / float(max_health)

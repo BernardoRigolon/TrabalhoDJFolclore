@@ -4,6 +4,7 @@ signal defeated
 const HIT_STAGGER: float = 0.08
 const SHOOT_WINDUP: float = 0.45    # tempo de "carregamento" antes do tiro
 const SHOOT_RECOVER: float = 0.3    # tempo parado depois do tiro
+const INVULN_DURATION: float = 0.4
 const STUN_TINT: Color = Color(0.6, 0.8, 1.0)
 
 @export var torpedo_scene: PackedScene
@@ -11,13 +12,12 @@ const STUN_TINT: Color = Color(0.6, 0.8, 1.0)
 @export var speed: float = 38.0
 @export var acceleration: float = 90.0
 @export var friction: float = 80.0
-@export var contact_damage: int = 2
 @export var knockback_force: float = 25.0
 
 @export_group("Tiro")
 @export var torpedo_damage: int = 1
 @export var torpedo_speed: float = 110.0
-@export var shoot_cooldown: float = 2.2
+@export var shoot_cooldown: float = 4.5
 @export var shoot_range: float = 240.0
 @export var keep_distance: float = 80.0   # mantém essa distância e fica atirando
 
@@ -53,6 +53,8 @@ var _enraged: bool = false
 var _shooting: bool = false
 var _hurt_timer: float = 0.0
 var _stun_timer: float = 0.0
+var _invuln_timer: float = 0.0
+var _som_dano: AudioStreamPlayer
 var _shoot_timer: float = 1.5     # primeiro tiro um pouco depois de ver a Iara
 var _in_water: bool = true
 var _time: float = 0.0
@@ -63,6 +65,11 @@ func _ready() -> void:
 	add_to_group("boss")
 
 	_muzzle_offset_x = absf(muzzle.position.x)
+	hitbox.monitoring = false
+
+	_som_dano = AudioStreamPlayer.new()
+	_som_dano.stream = load("res://assets/sfx/punch.mp3")
+	add_child(_som_dano)
 
 	health.max_health = max_health
 	health.current = max_health
@@ -91,6 +98,12 @@ func _physics_process(delta: float) -> void:
 
 	_time += delta
 	_shoot_timer -= delta
+
+	if _invuln_timer > 0.0:
+		_invuln_timer -= delta
+		sprite.visible = int(_invuln_timer * 15.0) % 2 == 0
+		if _invuln_timer <= 0.0:
+			sprite.visible = true
 
 	if _hurt_timer > 0.0:
 		_hurt_timer -= delta
@@ -138,7 +151,6 @@ func _physics_process(delta: float) -> void:
 		velocity.y = cos(_time * bob_speed) * bob_amplitude * bob_speed
 
 	move_and_slide()
-	_check_contact_damage()
 
 
 func _face(dir_x: float) -> void:
@@ -202,16 +214,6 @@ func _fire() -> void:
 		torpedo.global_position = muzzle.global_position
 
 
-# DANO DE CONTATO
-func _check_contact_damage() -> void:
-	if _stun_timer > 0.0:
-		return
-
-	for body in hitbox.get_overlapping_bodies():
-		if body.is_in_group("player") and body.has_method("take_damage"):
-			body.take_damage(contact_damage)
-
-
 # DETECÇÃO DO PLAYER
 func _on_detection_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
@@ -253,14 +255,19 @@ func _end_stun() -> void:
 
 # RECEBENDO DANO (ataque da cauda da Iara)
 func take_damage(amount: int = 1) -> void:
-	if _dead:
+	if _dead or _invuln_timer > 0.0:
 		return
 
 	health.take_damage(amount)
+	if _som_dano != null and _som_dano.stream != null:
+		_som_dano.play()
 
 	if _dead:
+		_invuln_timer = 0.0
+		sprite.visible = true
 		return
 
+	_invuln_timer = INVULN_DURATION
 	_check_enrage()
 	_hurt_timer = HIT_STAGGER
 
@@ -285,6 +292,8 @@ func _check_enrage() -> void:
 func _on_died() -> void:
 	_dead = true
 	_shooting = false
+	_invuln_timer = 0.0
+	sprite.visible = true
 	velocity = Vector2.ZERO
 	remove_from_group("enemies")
 

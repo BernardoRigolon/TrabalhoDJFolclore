@@ -11,5 +11,5 @@ sprite_frames = ExtResource("2_hyb04")
 node_scale = 1.0
 speed = 200.0
 jump_velocity = -720.0
-max_health = 1
+max_health = 10
 metadata/_custom_type_script = "uid://cm05k5u7j5qt4"
